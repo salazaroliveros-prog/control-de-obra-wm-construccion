@@ -3,8 +3,31 @@ import './App.css'
 
 // Main application component with responsive design
 // Works on mobiles, tablets, laptops and all screen sizes/orientations
+// Integrated with Firebase for authentication and database
 
-const App: React.FC = () => {
+interface AppProps {
+  user: import('firebase/auth').User | null
+  db: import('firebase/firestore').Firestore
+  auth: import('firebase/auth').Auth
+}
+
+const App: React.FC<AppProps> = ({ user, db, auth }) => {
+  // Set up real-time database listener on component mount
+  React.useEffect(() => {
+    // Example: Listen to a 'settings' collection or document
+    // Replace 'collectionPath' with your actual Firestore path
+    const unwatch = db.collection('settings').onSnapshot((snapshot) => {
+      // Handle real-time updates to the settings document
+      const settings = snapshot.docs.map(doc => doc.data())
+      // console.log('Settings updated:', settings)
+    }, (error) => {
+      console.error('Error listening to settings:', error)
+    })
+    
+    // Cleanup function - unsubscribe on unmount
+    return () => unwatch()
+  }, [db])
+
   return (
     <div className="app-container">
       <header className="app-header">
@@ -24,7 +47,10 @@ const App: React.FC = () => {
       </main>
 
       <footer className="app-footer">
-        <p>Desarrollado con ❤️ usando React + Vite | 2026</p>
+        <p>
+          {user ? `Usuario: ${user.email || 'UID: ' + user.uid}` : 'No autenticado'}
+          | Desarrollado con ❤️ usando React + Vite | 2026
+        </p>
       </footer>
     </div>
   )
