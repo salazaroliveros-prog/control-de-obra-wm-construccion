@@ -1,21 +1,21 @@
 /**
  * Firebase Configuration for Dise-os-wm Application
  *
- * This file contains the Firebase project configuration
- * extracted from the .env file with real credentials.
+ * This file uses Vite's import.meta.env for environment variables.
+ * Firebase config values are injected at build time via GitHub Actions secrets.
  *
  * @see https://firebase.google.com/docs/web/learn-more#config-object
  */
 
-// Your web app's Firebase configuration from .env file
+// Read config from Vite environment variables
 const firebaseConfig = {
-  apiKey: "AIzaSyA4B9Z1QzS4Wm_7E6i_uae_AfRcekAVFDA",
-  authDomain: "wm-constructora.firebaseapp.com",
-  projectId: "wm-constructora",
-  storageBucket: "wm-constructora.firebasestorage.app",
-  messagingSenderId: "848475951616",
-  appId: "1:848475951616:web:5308c86e87ab782dc9bee5",
-  measurementId: "G-FSJ95SMB6H"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 // Initialize Firebase
