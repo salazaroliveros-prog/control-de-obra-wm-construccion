@@ -1,0 +1,201 @@
+/* App Styles - Fully Responsive for All Devices */
+
+/* CSS Variables for easy theming */
+:root {
+  --primary-color: #1976d2;
+  --secondary-color: #ff9800;
+  --text-color: #333333;
+  --background-color: #f5f5f5;
+  --max-width: 1200px;
+}
+
+/* Container - centers content and limits width */
+.app-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header - responsive typography */
+.app-header {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  color: white;
+  margin: -20px -20px 30px;
+  border-radius: 0 0 20px 20px;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.app-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Main content */
+.app-main {
+  padding: 3rem 1rem;
+}
+
+.welcome-section {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 3rem;
+}
+
+.welcome-section h2 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.welcome-section p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* CTA Buttons */
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1565c0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #666;
+  font-size: 0.9rem;
+  border-top: 1px solid #eee;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Mobile-first approach - base styles apply to all screens */
+
+/* Tablets and larger */
+@media (min-width: 640px) {
+  .app-header {
+    padding: 4rem 2rem;
+  }
+
+  .app-header h1 {
+    font-size: 3rem;
+  }
+
+  .welcome-section {
+    padding: 3rem;
+  }
+
+  .welcome-section h2 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Laptops and desktop */
+@media (min-width: 1024px) {
+  .app-container {
+    padding: 0 40px;
+  }
+
+  .app-header {
+    padding: 5rem 3rem;
+  }
+
+  .app-header h1 {
+    font-size: 3.5rem;
+  }
+
+  .welcome-section {
+    padding: 4rem;
+  }
+
+  .welcome-section h2 {
+    font-size: 3rem;
+  }
+
+  .cta-buttons {
+    gap: 1.5rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Large screens and wider */
+@media (min-width: 1440px) {
+  .app-header h1 {
+    font-size: 4rem;
+  }
+
+  .welcome-section h2 {
+    font-size: 3.5rem;
+  }
+}
+
+/* Orientation changes */
+@media (orientation: landscape) {
+  .app-header h1 {
+    font-size: calc(2rem + 2vmin);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transition: none;
+    transform: none;
+    box-shadow: none;
+  }
+}
