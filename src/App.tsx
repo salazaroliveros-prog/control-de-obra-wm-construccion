@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import './App.css'
 
 // Main application component with responsive design
@@ -12,8 +12,36 @@ interface AppProps {
 }
 
 const App: React.FC<AppProps> = ({ user, db, auth }) => {
+  // Initialize Firebase database schema on first load
+  useEffect(() => {
+    // Initialize 'settings' collection with default values if empty
+    const setupDatabase = async () => {
+      try {
+        // Check if settings document exists by listening once
+        const settingsRef = db.collection('settings')
+        const settingsSnap = await settingsRef.get()
+        
+        if (settingsSnap.empty) {
+          // Create default settings
+          await settingsRef.doc('default').set({
+            projectName: 'Dise-os-wm',
+            currency: 'USD',
+            themeColor: '#1976d2',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          })
+          console.log('Default settings created in Firestore')
+        }
+      } catch (error) {
+        console.error('Error initializing database:', error)
+      }
+    }
+
+    setupDatabase()
+  }, [db])
+
   // Set up real-time database listener on component mount
-  React.useEffect(() => {
+  useEffect(() => {
     // Example: Listen to a 'settings' collection or document
     // Replace 'collectionPath' with your actual Firestore path
     const unwatch = db.collection('settings').onSnapshot((snapshot) => {
@@ -23,7 +51,7 @@ const App: React.FC<AppProps> = ({ user, db, auth }) => {
     }, (error) => {
       console.error('Error listening to settings:', error)
     })
-    
+
     // Cleanup function - unsubscribe on unmount
     return () => unwatch()
   }, [db])

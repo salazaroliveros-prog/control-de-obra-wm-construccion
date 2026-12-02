@@ -1,33 +1,24 @@
 /**
  * Firebase Configuration for Dise-os-wm Application
- * 
- * This file contains the Firebase project configuration.
- * Replace the placeholder values with your actual Firebase project config.
- * 
+ *
+ * This file contains the Firebase project configuration
+ * extracted from the .env file with real credentials.
+ *
  * @see https://firebase.google.com/docs/web/learn-more#config-object
  */
 
-// TODO: Replace with your Firebase project configuration
-// Go to https://console.firebase.google.com/ to create a project and get your config
-export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
-  measurementId: "YOUR_MEASUREMENT_ID"
+// Your web app's Firebase configuration from .env file
+const firebaseConfig = {
+  apiKey: "AIzaSyA4B9Z1QzS4Wm_7E6i_uae_AfRcekAVFDA",
+  authDomain: "wm-constructora.firebaseapp.com",
+  projectId: "wm-constructora",
+  storageBucket: "wm-constructora.firebasestorage.app",
+  messagingSenderId: "848475951616",
+  appId: "1:848475951616:web:5308c86e87ab782dc9bee5",
+  measurementId: "G-FSJ95SMB6H"
 };
 
-/**
- * Firebase App Initialization
- * 
- * Initializes Firebase app only once. Uses modular SDK syntax.
- * Import { initializeApp } from "firebase/app";
- * Import { getFirestore } from "firebase/firestore";
- * Import { getAuth } from "firebase/auth";
- */
-
+// Initialize Firebase
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
