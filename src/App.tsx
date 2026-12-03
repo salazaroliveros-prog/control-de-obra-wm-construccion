@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react'
+import { doc, getDoc, setDoc, type Firestore } from 'firebase/firestore'
+import type { User } from 'firebase/auth'
 import './App.css'
 
 // Main application component with responsive design
@@ -6,24 +8,22 @@ import './App.css'
 // Integrated with Firebase for authentication and database
 
 interface AppProps {
-  user: import('firebase/auth').User | null
-  db: import('firebase/firestore').Firestore
-  auth: import('firebase/auth').Auth
+  user: User | null
+  db: Firestore
 }
 
-const App: React.FC<AppProps> = ({ user, db, auth }) => {
+const App: React.FC<AppProps> = ({ user, db }) => {
   // Initialize Firebase database schema on first load
   useEffect(() => {
     // Initialize 'settings' collection with default values if empty
     const setupDatabase = async () => {
       try {
-        // Check if settings document exists by listening once
-        const settingsRef = db.collection('settings')
-        const settingsSnap = await settingsRef.get()
+        const settingsRef = doc(db, 'settings', 'default')
+        const settingsSnap = await getDoc(settingsRef)
         
-        if (settingsSnap.empty) {
+        if (!settingsSnap.exists()) {
           // Create default settings
-          await settingsRef.doc('default').set({
+          await setDoc(settingsRef, {
             projectName: 'Dise-os-wm',
             currency: 'USD',
             themeColor: '#1976d2',
@@ -40,26 +40,10 @@ const App: React.FC<AppProps> = ({ user, db, auth }) => {
     setupDatabase()
   }, [db])
 
-  // Set up real-time database listener on component mount
-  useEffect(() => {
-    // Example: Listen to a 'settings' collection or document
-    // Replace 'collectionPath' with your actual Firestore path
-    const unwatch = db.collection('settings').onSnapshot((snapshot) => {
-      // Handle real-time updates to the settings document
-      const settings = snapshot.docs.map(doc => doc.data())
-      // console.log('Settings updated:', settings)
-    }, (error) => {
-      console.error('Error listening to settings:', error)
-    })
-
-    // Cleanup function - unsubscribe on unmount
-    return () => unwatch()
-  }, [db])
-
   return (
     <div className="app-container">
       <header className="app-header">
-        <h1>🏗️ Dise-os-wm</h1>
+          <h1 id="route-heading" tabIndex={-1}>🏗️ Dise-os-wm</h1>
         <p>Construction & Project Management</p>
       </header>
 

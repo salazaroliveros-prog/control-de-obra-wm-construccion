@@ -7,7 +7,12 @@
  * @see https://firebase.google.com/docs/web/learn-more#config-object
  */
 
-// Read config from Vite environment variables
+import { initializeApp } from 'firebase/app'
+import type { FirebaseOptions } from 'firebase/app'
+import { getFirestore } from 'firebase/firestore'
+import { getAuth } from 'firebase/auth'
+import { getStorage } from 'firebase/storage'
+
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -16,25 +21,26 @@ const firebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
-};
+} satisfies FirebaseOptions
 
-// Initialize Firebase
-import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
-import { getStorage } from 'firebase/storage';
+const requiredConfigKeys: (keyof typeof firebaseConfig)[] = [
+  'apiKey',
+  'authDomain',
+  'projectId',
+  'storageBucket',
+  'messagingSenderId',
+  'appId',
+]
+const missingConfigKeys = requiredConfigKeys.filter((key) => !firebaseConfig[key])
 
-// Initialize Firebase
-export const app = initializeApp(firebaseConfig);
+if (missingConfigKeys.length > 0) {
+  throw new Error(`Missing Firebase configuration: ${missingConfigKeys.join(', ')}`)
+}
 
-// Initialize services
-export const db = getFirestore(app);     // Firestore database
-export const auth = getAuth(app);        // Authentication
-export const storage = getStorage(app);  // Storage for files
+export const app = initializeApp(firebaseConfig)
 
-// Export types for use in components
-export type { User } from 'firebase/auth';
+export const db = getFirestore(app)
+export const auth = getAuth(app)
+export const storage = getStorage(app)
 
-// Initialize Auth state listener
-export const onAuthStateChanged = (callback: (user: import('firebase/auth').User | null) => void) =>
-  auth.onAuthStateChanged(callback);
+export type { User } from 'firebase/auth'

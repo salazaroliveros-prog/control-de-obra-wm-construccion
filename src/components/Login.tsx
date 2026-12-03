@@ -1,19 +1,16 @@
 import React, { useState } from 'react'
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
-import { useNavigate } from 'react-router-dom'
+import { signInWithEmailAndPassword } from 'firebase/auth'
 import { auth } from '../firebaseConfig'
 
 interface LoginProps {
   onLoginSuccess: () => void
 }
 
-export default function Login({ onLoginSuccess }) {
+export default function Login({ onLoginSuccess }: LoginProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const navigate = useNavigate()
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
@@ -21,7 +18,6 @@ export default function Login({ onLoginSuccess }) {
 
     try {
       await signInWithEmailAndPassword(auth, email, password)
-      navigate('/')
       onLoginSuccess()
     } catch (error: any) {
       setError(error.message || 'Error de inicio de sesión')
@@ -31,35 +27,30 @@ export default function Login({ onLoginSuccess }) {
     }
   }
 
-  const handleLogout = async () => {
-    await signOut(auth)
-    navigate('/login')
-    onLoginSuccess()
-  }
-
   return (
-    <div className="login-page">
+    <main className="login-page">
       <div className="login-container">
-        {error && <div className="error-message">{error}</div>}
+        {error && <div id="login-error" className="error-message" role="alert">{error}</div>}
         
-        <h2>Iniciar Sesión - Dise-os-wm</h2>
+        <h1 id="login-heading" tabIndex={-1}>Iniciar Sesión - Dise-os-wm</h1>
         
         <form onSubmit={handleLogin} className="login-form">
+          <p>Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
           <div className="form-group">
-            <label htmlFor="email">Correo Electrónico</label>
+            <label htmlFor="email">Correo Electrónico <span aria-hidden="true">*</span></label>
             <input
               type="email"
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              autoComplete="email"
-              placeholder="salazaroliveros@gmail.com"
+              autoComplete="username"
+              aria-describedby={error ? 'login-error' : undefined}
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="password">Contraseña</label>
+            <label htmlFor="password">Contraseña <span aria-hidden="true">*</span></label>
             <input
               type="password"
               id="password"
@@ -67,7 +58,7 @@ export default function Login({ onLoginSuccess }) {
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="current-password"
-              placeholder="DarianaMelisa.2026"
+              aria-describedby={error ? 'login-error' : undefined}
             />
           </div>
 
@@ -77,25 +68,12 @@ export default function Login({ onLoginSuccess }) {
             </button>
           </div>
 
-          <div className="form-group">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={handleLogout}
-              disabled={!auth.currentUser}
-            >
-              Cerrar Sesión
-            </button>
-          </div>
         </form>
 
         <p className="footer-text">
-{' '}¿No tienes cuenta?{' '}
-          <a href="#" onClick={() => alert('Contacta al administrador para registro')}>
-            Registro
-          </a>
+          ¿No tienes cuenta? Contacta al administrador para solicitar acceso.
         </p>
       </div>
-    </div>
+    </main>
   )
 }
