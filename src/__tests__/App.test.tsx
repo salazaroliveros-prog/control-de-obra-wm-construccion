@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render } from '@testing-library/react'
+import { screen } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
 import type { Firestore } from 'firebase/firestore'
 import App from '../App'
@@ -57,7 +58,13 @@ describe('Dise-os-wm Application - UI Tests', () => {
     render(<App user={null} db={db} />)
     const secondaryBtn = screen.getByText('Contacto')
     expect(secondaryBtn).toBeInTheDocument()
-    expect(secondaryBtn).toHaveAttribute('href', '#contact')
+    expect(secondaryBtn).toHaveAttribute('href', expect.stringMatching(/^mailto:/))
+  })
+
+  it('should expose real feature and contact anchors', () => {
+    const { container } = render(<App user={null} db={db} />)
+    expect(container.querySelector('#features')).toBeInTheDocument()
+    expect(container.querySelector('#contact')).toBeInTheDocument()
   })
 
   it('should be accessible with focus styles', async () => {

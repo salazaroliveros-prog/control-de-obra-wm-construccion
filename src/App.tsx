@@ -48,12 +48,12 @@ const App: React.FC<AppProps> = ({ user, db }) => {
       </header>
 
       <main className="app-main">
-        <section className="welcome-section">
+        <section id="features" className="welcome-section">
           <h2>Bienvenido a Dise-os-wm</h2>
           <p>Tu herramienta integral para la gestión de proyectos de construcción</p>
           <div className="cta-buttons">
             <a href="#features" className="btn-primary">Explorar Características</a>
-            <a href="#contact" className="btn-secondary">Contacto</a>
+            <a href="mailto:?subject=Contacto%20Dise-os-wm" className="btn-secondary" id="contact">Contacto</a>
           </div>
         </section>
       </main>

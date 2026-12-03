@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { signInWithEmailAndPassword } from 'firebase/auth'
+import { FirebaseError } from 'firebase/app'
 import { auth } from '../firebaseConfig'
 
 interface LoginProps {
@@ -19,9 +20,14 @@ export default function Login({ onLoginSuccess }: LoginProps) {
     try {
       await signInWithEmailAndPassword(auth, email, password)
       onLoginSuccess()
-    } catch (error: any) {
-      setError(error.message || 'Error de inicio de sesión')
-      console.error('Login error:', error)
+    } catch (error: unknown) {
+      if (error instanceof FirebaseError) {
+        setError(error.code === 'auth/invalid-credential'
+          ? 'Correo o contraseña incorrectos.'
+          : 'No fue posible iniciar sesión. Inténtalo nuevamente.')
+      } else {
+        setError('No fue posible iniciar sesión. Inténtalo nuevamente.')
+      }
     } finally {
       setLoading(false)
     }
