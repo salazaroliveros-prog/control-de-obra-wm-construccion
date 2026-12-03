@@ -53,16 +53,17 @@ const App: React.FC<AppProps> = ({ user, db }) => {
           <p>Tu herramienta integral para la gestión de proyectos de construcción</p>
           <div className="cta-buttons">
             <a href="#features" className="btn-primary">Explorar Características</a>
-            <a href="mailto:?subject=Contacto%20Dise-os-wm" className="btn-secondary" id="contact">Contacto</a>
+            <a href="#contact" className="btn-secondary">Contacto</a>
           </div>
         </section>
       </main>
 
-      <footer className="app-footer">
+      <footer id="contact" className="app-footer">
         <p>
           {user ? `Usuario: ${user.email || 'UID: ' + user.uid}` : 'No autenticado'}
           | Desarrollado con ❤️ usando React + Vite | 2026
         </p>
+        <p>¿Necesitas acceso? Contacta al administrador del proyecto.</p>
       </footer>
     </div>
   )

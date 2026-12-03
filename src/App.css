@@ -1,5 +1,5 @@
 /* Focus-visible enhancement */
-@supports (focus-visible: true) {
+@supports selector(:focus-visible) {
   button:focus-visible,
   a:focus-visible {
     outline: 2px solid var(--primary-color);
@@ -23,12 +23,6 @@ a:focus {
   --text-color: #333333;
   --background-color: #f5f5f5;
   --max-width: 1200px;
-}
-
-button:focus-within,
-a:focus-within {
-  padding: 0.1rem 0;
-  border-radius: 0.25rem;
 }
 
 .btn-primary:active,

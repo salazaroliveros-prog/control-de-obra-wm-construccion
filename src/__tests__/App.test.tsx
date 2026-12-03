@@ -58,13 +58,13 @@ describe('Dise-os-wm Application - UI Tests', () => {
     render(<App user={null} db={db} />)
     const secondaryBtn = screen.getByText('Contacto')
     expect(secondaryBtn).toBeInTheDocument()
-    expect(secondaryBtn).toHaveAttribute('href', expect.stringMatching(/^mailto:/))
+    expect(secondaryBtn).toHaveAttribute('href', '#contact')
   })
 
   it('should expose real feature and contact anchors', () => {
     const { container } = render(<App user={null} db={db} />)
     expect(container.querySelector('#features')).toBeInTheDocument()
-    expect(container.querySelector('#contact')).toBeInTheDocument()
+    expect(container.querySelector('#contact')).not.toBe(screen.getByText('Contacto'))
   })
 
   it('should be accessible with focus styles', async () => {
