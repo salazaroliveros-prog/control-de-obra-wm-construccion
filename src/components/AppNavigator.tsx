@@ -10,6 +10,15 @@ export default function AppNavigator() {
   const [authLoading, setAuthLoading] = useState(true)
   const location = useLocation()
   const navigate = useNavigate()
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const stored = localStorage.getItem('theme')
+    return stored === 'dark' ? 'dark' : 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('theme', theme)
+  }, [theme])
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (authenticatedUser) => {
@@ -38,25 +47,38 @@ export default function AppNavigator() {
   }
 
   return (
-    <div className="app-container">
-      <nav aria-label="Navegación principal">
+    <div className="app-shell">
+      <nav className="primary-nav" aria-label="Navegación principal">
         <ul>
-          <li><Link to="/">Inicio</Link></li>
-          <li><Link to="/projects">Proyectos</Link></li>
-          <li><Link to="/budgets">Presupuestos</Link></li>
-          <li><Link to="/reports">Reportes</Link></li>
-          <li><Link to="/settings">Configuración</Link></li>
-          <li><button onClick={handleLogout} className="btn-logout">Cerrar Sesión</button></li>
+          <li><Link to="/" aria-current={location.pathname === '/' ? 'page' : undefined}><span className="nav-label">Inicio</span></Link></li>
+          <li><Link to="/projects" aria-current={location.pathname === '/projects' ? 'page' : undefined}><span className="nav-label">Proyectos</span></Link></li>
+          <li><Link to="/budgets" aria-current={location.pathname === '/budgets' ? 'page' : undefined}><span className="nav-label">Presupuestos</span></Link></li>
+          <li className="nav-reports"><Link to="/reports" aria-current={location.pathname === '/reports' ? 'page' : undefined}><span className="nav-label">Reportes</span></Link></li>
+          <li className="nav-settings"><Link to="/settings" aria-current={location.pathname === '/settings' ? 'page' : undefined}><span className="nav-label">Configuración</span></Link></li>
+          <li>
+            <button onClick={handleLogout} className="btn-logout" aria-label="Cerrar Sesión">Cerrar Sesión</button>
+          </li>
         </ul>
       </nav>
-      <Routes>
-        <Route path="/" element={<App user={user} db={db} />} />
-        <Route path="/projects" element={<App user={user} db={db} />} />
-        <Route path="/budgets" element={<App user={user} db={db} />} />
-        <Route path="/reports" element={<App user={user} db={db} />} />
-        <Route path="/settings" element={<App user={user} db={db} />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <main className="app-content">
+        <button
+          type="button"
+          className="theme-button"
+          aria-label={`Cambiar a modo ${theme === 'light' ? 'oscuro' : 'claro'}`}
+          onClick={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}
+          title={`Modo ${theme === 'light' ? 'oscuro' : 'claro'}`}
+        >
+          {theme === 'light' ? 'Oscuro' : 'Claro'}
+        </button>
+        <Routes>
+          <Route path="/" element={<App user={user} db={db} />} />
+          <Route path="/projects" element={<App user={user} db={db} />} />
+          <Route path="/budgets" element={<App user={user} db={db} />} />
+          <Route path="/reports" element={<App user={user} db={db} />} />
+          <Route path="/settings" element={<App user={user} db={db} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
     </div>
   )
 }
