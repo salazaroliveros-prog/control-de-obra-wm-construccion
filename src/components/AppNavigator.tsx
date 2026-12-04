@@ -49,6 +49,10 @@ export default function AppNavigator() {
   return (
     <div className="app-shell">
       <nav className="primary-nav" aria-label="Navegación principal">
+        <div className="nav-brand" aria-label="Dise-os-wm">
+          <span className="nav-mark" aria-hidden="true">W</span>
+          <div><strong>Dise-os</strong><span>WM</span></div>
+        </div>
         <ul>
           <li><Link to="/" aria-current={location.pathname === '/' ? 'page' : undefined}><span className="nav-label">Inicio</span></Link></li>
           <li><Link to="/projects" aria-current={location.pathname === '/projects' ? 'page' : undefined}><span className="nav-label">Proyectos</span></Link></li>

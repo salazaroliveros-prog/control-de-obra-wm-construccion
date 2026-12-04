@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
+    "lint:styles": "stylelint \"src/**/*.css\"",
+    "validate": "npm run typecheck && npm test -- --run && npm run lint:styles && npm run build",
     "test:e2e": "playwright test"
   },
   "keywords": [],
@@ -26,6 +28,7 @@
     "@grpc/grpc-js": "1.14.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -33,7 +36,11 @@
     "@testing-library/user-event": "^14.6.14",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "html-validate": "^11.25.0",
     "jsdom": "^31.0.1",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

@@ -1,21 +1,23 @@
 /* Global design system: neutral surfaces, accessible focus and responsive tokens */
 :root {
   color-scheme: light;
-  --color-bg: #f7f8fa;
-  --color-bg-elevated: #ffffff;
-  --color-bg-muted: #eef1f5;
-  --color-text: #17191d;
-  --color-text-muted: #667085;
-  --color-border: #dde2e8;
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-soft: #eaf0ff;
+  --color-bg: #f4f6f8;
+  --color-bg-elevated: #fff;
+  --color-bg-muted: #edf1f4;
+  --color-text: #18212b;
+  --color-text-muted: #68737f;
+  --color-border: #dde4e8;
+  --color-primary: #167d73;
+  --color-primary-hover: #11665f;
+  --color-primary-soft: #e7f4f1;
+  --color-accent: #df8d42;
+  --color-accent-soft: #fff3e6;
   --color-success: #16845b;
   --color-warning: #b56819;
   --color-danger: #c83a4b;
   --color-danger-soft: #fff0f2;
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
-  --shadow-md: 0 14px 40px rgba(16, 24, 40, 0.12);
+  --shadow-sm: 0 1px 2px rgba(24, 33, 43, 0.03), 0 10px 28px rgba(24, 33, 43, 0.06);
+  --shadow-md: 0 18px 48px rgba(24, 33, 43, 0.13);
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -27,22 +29,24 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
-  --font-sans: "Avenir Next", "Segoe UI", sans-serif;
+  --font-sans: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
   --header-height: 72px;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #09090b;
-  --color-bg-elevated: #151518;
-  --color-bg-muted: #1d1d21;
+  --color-bg: #101416;
+  --color-bg-elevated: #171c1e;
+  --color-bg-muted: #202729;
   --color-text: #f4f4f5;
   --color-text-muted: #a1a1aa;
   --color-border: rgba(255, 255, 255, 0.10);
-  --color-primary: #5b8cff;
-  --color-primary-hover: #82a7ff;
-  --color-primary-soft: rgba(91, 140, 255, 0.14);
+  --color-primary: #58b8ad;
+  --color-primary-hover: #77c9c0;
+  --color-primary-soft: rgba(88, 184, 173, 0.14);
+  --color-accent: #e8a66b;
+  --color-accent-soft: rgba(232, 166, 107, 0.14);
   --color-success: #45b989;
   --color-warning: #dfa85b;
   --color-danger: #ff7a86;
@@ -60,7 +64,7 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
 }
 
 body {
@@ -71,8 +75,8 @@ body {
   line-height: 1.5;
   color: var(--color-text);
   background:
-    radial-gradient(circle at 100% 0%, var(--color-primary-soft), transparent 26rem),
-    var(--color-bg);
+    linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+    linear-gradient(135deg, #edf3f2 0%, #f7f4ef 48%, #eef1f5 100%);
   transition: color 240ms var(--ease-fluid), background-color 240ms var(--ease-fluid);
 }
 
