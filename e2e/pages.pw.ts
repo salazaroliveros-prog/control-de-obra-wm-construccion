@@ -6,9 +6,9 @@ test('login is readable and fits the viewport', async ({ page }) => {
 
   await page.goto('/')
 
-  await expect(page.getByRole('heading', { name: 'Iniciar Sesión - Dise-os-wm' })).toBeVisible()
-  await expect(page.getByLabel('Correo Electrónico')).toBeVisible()
-  await expect(page.getByLabel('Contraseña')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Bienvenido de nuevo' })).toBeVisible()
+  await expect(page.getByLabel(/Correo electrónico/i)).toBeVisible()
+  await expect(page.getByLabel(/Contraseña/i)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Ingresar' })).toBeVisible()
 
   const viewport = await page.evaluate(() => ({
@@ -22,9 +22,9 @@ test('login is readable and fits the viewport', async ({ page }) => {
 test('login form supports keyboard focus and password managers', async ({ page }) => {
   await page.goto('/')
 
-  const heading = page.getByRole('heading', { name: 'Iniciar Sesión - Dise-os-wm' })
-  const email = page.getByLabel('Correo Electrónico')
-  const password = page.getByLabel('Contraseña')
+  const heading = page.getByRole('heading', { name: 'Bienvenido de nuevo' })
+  const email = page.getByLabel(/Correo electrónico/i)
+  const password = page.getByLabel(/Contraseña/i)
 
   await expect(heading).toBeFocused()
   await page.keyboard.press('Tab')
@@ -43,8 +43,8 @@ test('login presents a friendly message when Firebase rejects credentials', asyn
   }))
 
   await page.goto('/')
-  await page.getByLabel('Correo Electrónico').fill('persona@example.com')
-  await page.getByLabel('Contraseña').fill('incorrecta')
+  await page.getByLabel(/Correo electrónico/i).fill('persona@example.com')
+  await page.getByLabel(/Contraseña/i).fill('incorrecta')
   await page.getByRole('button', { name: 'Ingresar' }).click()
 
   await expect(page.getByRole('alert')).toHaveText('Correo o contraseña incorrectos.')

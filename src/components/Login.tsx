@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { FirebaseError } from 'firebase/app'
 import { auth } from '../firebaseConfig'
+import '../App.css'
 
 interface LoginProps {
   onLoginSuccess: () => void
@@ -35,22 +36,30 @@ export default function Login({ onLoginSuccess }: LoginProps) {
 
   return (
     <main className="login-page">
-      <div className="login-container">
+      <section className="login-container" aria-labelledby="login-heading">
+        <div className="login-brand" aria-label="Dise-os-wm">
+          <span className="login-mark" aria-hidden="true">WM</span>
+          <p>Construction &amp; Project Management</p>
+        </div>
+
         {error && <div id="login-error" className="error-message" role="alert">{error}</div>}
-        
-        <h1 id="login-heading" tabIndex={-1}>Iniciar Sesión - Dise-os-wm</h1>
-        
+
+        <h1 id="login-heading" tabIndex={-1}>Bienvenido de nuevo</h1>
+        <p className="login-subtitle">Ingresa a tu espacio de proyectos.</p>
+
         <form onSubmit={handleLogin} className="login-form">
-          <p>Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
+          <p className="sr-only">Los campos marcados con asterisco son obligatorios.</p>
           <div className="form-group">
-            <label htmlFor="email">Correo Electrónico <span aria-hidden="true">*</span></label>
+            <label htmlFor="email">Correo electrónico <span aria-hidden="true">*</span></label>
             <input
               type="email"
               id="email"
+              placeholder="nombre@empresa.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
               autoComplete="username"
+              aria-invalid={Boolean(error)}
               aria-describedby={error ? 'login-error' : undefined}
             />
           </div>
@@ -60,26 +69,25 @@ export default function Login({ onLoginSuccess }: LoginProps) {
             <input
               type="password"
               id="password"
+              placeholder="Ingresa tu contraseña"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="current-password"
+              aria-invalid={Boolean(error)}
               aria-describedby={error ? 'login-error' : undefined}
             />
           </div>
 
-          <div className="form-group">
-            <button type="submit" className="btn-primary" disabled={loading}>
-              {loading ? 'Iniciando...' : 'Ingresar'}
-            </button>
-          </div>
-
+          <button type="submit" className="btn-primary" disabled={loading}>
+            {loading ? 'Iniciando...' : 'Ingresar'}
+          </button>
         </form>
 
         <p className="footer-text">
-          ¿No tienes cuenta? Contacta al administrador para solicitar acceso.
+          ¿No tienes cuenta? Contacta al administrador.
         </p>
-      </div>
+      </section>
     </main>
   )
 }
