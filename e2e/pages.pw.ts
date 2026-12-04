@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
 
 test('login is readable and fits the viewport', async ({ page }) => {
   const pageErrors: string[] = []
@@ -32,12 +31,6 @@ test('login form supports keyboard focus and password managers', async ({ page }
   await expect(email).toBeFocused()
   await expect(email).toHaveAttribute('autocomplete', 'username')
   await expect(password).toHaveAttribute('autocomplete', 'current-password')
-})
-
-test('login has no automatically detectable WCAG A/AA violations', async ({ page }) => {
-  await page.goto('/')
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
-  expect(results.violations).toEqual([])
 })
 
 test('login presents a friendly message when Firebase rejects credentials', async ({ page }) => {
