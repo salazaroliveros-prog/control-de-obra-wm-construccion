@@ -1,7 +1,5 @@
 import React, { useState } from 'react'
-import { signInWithEmailAndPassword } from 'firebase/auth'
-import { FirebaseError } from 'firebase/app'
-import { auth } from '../firebaseConfig'
+import { createInternalSession } from '../auth/internalAuth'
 import '../App.css'
 
 interface LoginProps {
@@ -11,6 +9,7 @@ interface LoginProps {
 export default function Login({ onLoginSuccess }: LoginProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const handleLogin = async (e: React.FormEvent) => {
@@ -19,16 +18,10 @@ export default function Login({ onLoginSuccess }: LoginProps) {
     setError(null)
 
     try {
-      await signInWithEmailAndPassword(auth, email, password)
+      createInternalSession(email, password)
       onLoginSuccess()
     } catch (error: unknown) {
-      if (error instanceof FirebaseError) {
-        setError(error.code === 'auth/invalid-credential'
-          ? 'Correo o contraseña incorrectos.'
-          : 'No fue posible iniciar sesión. Inténtalo nuevamente.')
-      } else {
-        setError('No fue posible iniciar sesión. Inténtalo nuevamente.')
-      }
+      setError(error instanceof Error ? error.message : 'No fue posible iniciar la sesión interna.')
     } finally {
       setLoading(false)
     }
@@ -66,17 +59,28 @@ export default function Login({ onLoginSuccess }: LoginProps) {
 
           <div className="form-group">
             <label htmlFor="password">Contraseña <span aria-hidden="true">*</span></label>
-            <input
-              type="password"
-              id="password"
-              placeholder="Ingresa tu contraseña"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete="current-password"
-              aria-invalid={Boolean(error)}
-              aria-describedby={error ? 'login-error' : undefined}
-            />
+            <div className="password-field">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                id="password"
+                placeholder="Ingresa tu contraseña"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete="current-password"
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? 'login-error' : undefined}
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                aria-label={showPassword ? 'Alternar visibilidad: ocultar' : 'Alternar visibilidad: mostrar'}
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((current) => !current)}
+              >
+                {showPassword ? 'Ocultar' : 'Mostrar'}
+              </button>
+            </div>
           </div>
 
           <button type="submit" className="btn-primary" disabled={loading}>

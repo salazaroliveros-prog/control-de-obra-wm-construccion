@@ -4,31 +4,12 @@ import { screen } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
 import Login from '../components/Login'
 
-const signInWithEmailAndPassword = vi.fn()
-
-vi.mock('firebase/app', () => ({
-  FirebaseError: class FirebaseError extends Error {
-    code: string
-    constructor(code: string, message: string) {
-      super(message)
-      this.code = code
-    }
-  },
-}))
-
-vi.mock('firebase/auth', () => ({
-  signInWithEmailAndPassword: (...args: unknown[]) => signInWithEmailAndPassword(...args),
-}))
-
-vi.mock('../firebaseConfig', () => ({ auth: {} }))
-
 describe('Login', () => {
   beforeEach(() => {
-    signInWithEmailAndPassword.mockReset()
+    localStorage.clear()
   })
 
-  it('requires email and password and submits them', async () => {
-    signInWithEmailAndPassword.mockResolvedValue({ user: { uid: 'test' } })
+  it('creates an internal session with email and password', async () => {
     const onLoginSuccess = vi.fn()
     const user = userEvent.setup()
 
@@ -43,27 +24,18 @@ describe('Login', () => {
     await user.type(password, 'segura')
     await user.click(screen.getByRole('button', { name: 'Ingresar' }))
 
-    expect(signInWithEmailAndPassword).toHaveBeenCalledWith({}, 'persona@example.com', 'segura')
     expect(onLoginSuccess).toHaveBeenCalledOnce()
+    expect(JSON.parse(localStorage.getItem('wm_disenos_internal_session') || '{}').email).toBe('persona@example.com')
   })
 
-  it('shows a friendly credential error without exposing Firebase details', async () => {
-    const FirebaseError = (await import('firebase/app')).FirebaseError as unknown as new (
-      code: string,
-      message: string,
-    ) => Error
-    signInWithEmailAndPassword.mockRejectedValue(new FirebaseError(
-      'auth/invalid-credential',
-      'INTERNAL_TEST_DETAILS',
-    ))
+  it('rejects a short password with an internal validation message', async () => {
     const user = userEvent.setup()
 
     render(<Login onLoginSuccess={vi.fn()} />)
     await user.type(screen.getByLabelText(/correo electrónico/i), 'persona@example.com')
-    await user.type(screen.getByLabelText(/contraseña/i), 'incorrecta')
+    await user.type(screen.getByLabelText(/contraseña/i), '123')
     await user.click(screen.getByRole('button', { name: 'Ingresar' }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Correo o contraseña incorrectos.')
-    expect(screen.queryByText(/INTERNAL_TEST_DETAILS/i)).not.toBeInTheDocument()
+    expect(await screen.findByRole('alert')).toHaveTextContent('al menos 6 caracteres')
   })
 })

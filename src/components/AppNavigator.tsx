@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react'
 import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { onAuthStateChanged, signOut, type User } from 'firebase/auth'
-import { auth, db } from '../firebaseConfig'
 import Login from './Login'
 import App from '../App'
+import { appModules } from '../routes/moduleCatalog'
+import {
+  clearInternalSession,
+  getInternalSession,
+  type InternalUser,
+} from '../auth/internalAuth'
 
 export default function AppNavigator() {
-  const [user, setUser] = useState<User | null>(null)
-  const [authLoading, setAuthLoading] = useState(true)
+  const [user, setUser] = useState<InternalUser | null>(() => getInternalSession())
   const location = useLocation()
   const navigate = useNavigate()
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -21,25 +24,18 @@ export default function AppNavigator() {
   }, [theme])
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (authenticatedUser) => {
-      setUser(authenticatedUser)
-      setAuthLoading(false)
-    })
-    return () => unsubscribe()
+    const refreshSession = () => setUser(getInternalSession())
+    window.addEventListener('wm-internal-session-change', refreshSession)
+    return () => window.removeEventListener('wm-internal-session-change', refreshSession)
   }, [])
 
   useEffect(() => {
-    if (authLoading) return
     document.getElementById(user ? 'route-heading' : 'login-heading')?.focus()
-  }, [authLoading, location.pathname, user])
+  }, [location.pathname, user])
 
-  const handleLogout = async () => {
-    await signOut(auth)
-    navigate('/login')
-  }
-
-  if (authLoading) {
-    return <main><p role="status">Verificando sesión...</p></main>
+  const handleLogout = () => {
+    clearInternalSession()
+    navigate('/')
   }
 
   if (!user) {
@@ -54,11 +50,13 @@ export default function AppNavigator() {
           <div><strong>Dise-os</strong><span>WM</span></div>
         </div>
         <ul>
-          <li><Link to="/" aria-current={location.pathname === '/' ? 'page' : undefined}><span className="nav-label">Inicio</span></Link></li>
-          <li><Link to="/projects" aria-current={location.pathname === '/projects' ? 'page' : undefined}><span className="nav-label">Proyectos</span></Link></li>
-          <li><Link to="/budgets" aria-current={location.pathname === '/budgets' ? 'page' : undefined}><span className="nav-label">Presupuestos</span></Link></li>
-          <li className="nav-reports"><Link to="/reports" aria-current={location.pathname === '/reports' ? 'page' : undefined}><span className="nav-label">Reportes</span></Link></li>
-          <li className="nav-settings"><Link to="/settings" aria-current={location.pathname === '/settings' ? 'page' : undefined}><span className="nav-label">Configuración</span></Link></li>
+          {appModules.map((module) => (
+            <li key={module.id}>
+              <Link to={module.path} aria-current={location.pathname === module.path ? 'page' : undefined}>
+                <span className="nav-label">{module.label}</span>
+              </Link>
+            </li>
+          ))}
           <li>
             <button onClick={handleLogout} className="btn-logout" aria-label="Cerrar Sesión">Cerrar Sesión</button>
           </li>
@@ -75,11 +73,13 @@ export default function AppNavigator() {
           {theme === 'light' ? 'Oscuro' : 'Claro'}
         </button>
         <Routes>
-          <Route path="/" element={<App user={user} db={db} />} />
-          <Route path="/projects" element={<App user={user} db={db} />} />
-          <Route path="/budgets" element={<App user={user} db={db} />} />
-          <Route path="/reports" element={<App user={user} db={db} />} />
-          <Route path="/settings" element={<App user={user} db={db} />} />
+          {appModules.map((module) => (
+            <Route
+              key={module.id}
+              path={module.path}
+              element={<App user={user} moduleId={module.id} />}
+            />
+          ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
