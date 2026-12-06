@@ -1,0 +1,8 @@
+/**
+ * Firebase Security Rules - Root level
+ * This file is optional; rules can also be managed in the Firebase Console.
+ * For full control, manage rules in: Firebase Console → Firestore → Rules
+ */
+rules_version = '2';
+
+import "./src/security.rules";

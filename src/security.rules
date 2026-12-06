@@ -1,0 +1,44 @@
+rules_version = '2';
+
+function isAuthenticated() {
+  return request.auth != null;
+}
+
+function isOwner(userId) {
+  var id = userId ?? request.auth.uid;
+  return isAuthenticated() && request.auth.uid == id;
+}
+
+// Colección: projects
+match /projects/{projectId} {
+  allow read: if isOwner(resource.data.ownerId);
+  allow write: if isOwner(request.auth.uid)
+    && request.method == 'create'
+    && 'name' in request.resource.data
+    && 'ownerId' in request.resource.data
+    && request.resource.data.ownerId == request.auth.uid;
+}
+
+// Colección: clients
+match /clients/{clientId} {
+  allow read: if isOwner(resource.data.ownerId);
+  allow create: if isAuthenticated()
+    && 'name' in request.resource.data
+    && 'ownerId' in request.resource.data
+    && request.resource.data.ownerId == request.auth.uid;
+  allow update: if isOwner(resource.data.ownerId);
+  allow delete: if false;
+}
+
+// Colección: documents
+match /documents/{documentId} {
+  allow read: if isOwner(resource.data.ownerId);
+  allow write: if isOwner(request.auth.uid)
+    && request.method == 'create'
+    && 'title' in request.resource.data
+    && 'documentType' in request.resource.data
+    && 'ownerId' in request.resource.data
+    && request.resource.data.ownerId == request.auth.uid;
+  allow update: if isOwner(resource.data.ownerId);
+  allow delete: if false;
+}
