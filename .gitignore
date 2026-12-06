@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.packages/
+
+# Production build
+dist/
+.build/
+/playwright-report/
+/test-results/
+
+# Environment variables
+.env*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Runtime platform
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.local/
+
+# Vercel
+.vercel
+
+# Git
+/.git/
+
+# Firebase CLI
+.firebaserc
+.firebase/
+
+# TypeScript runtime
+*.tsbuildinfo
+-out-
+
+# OS generated
+.DS_Store
+.CrossOriginIsolatedResourcePolicy
